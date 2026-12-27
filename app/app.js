@@ -14,9 +14,10 @@
   let timeline,layout,playhead=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,lastTime=null,exporting=false,abortExport=false;
   setFont(getComputedStyle(document.documentElement).getPropertyValue("--u-font").trim());
   function updateTime(){
-    $("scrub").value=String(Math.round(playhead/timeline.duration*1000));
+    const progress=Math.max(0,Math.min(1,playhead/timeline.duration));
+    $("scrub").value=String(Math.round(progress*1000));
+    $("scrub").style.setProperty("--seek-progress",(progress*100)+"%");
     $("time-label").textContent=playhead.toFixed(1)+" / "+timeline.duration.toFixed(1)+"s";
-    $("play").textContent=playing?"Ⅱ":"▶";
     $("play").setAttribute("aria-label",playing?"Pause preview":"Play preview");
   }
   function render(){draw(ctx,model,timeline,layout,playhead);updateTime();}
@@ -156,7 +157,6 @@
     finally { btn.disabled=false;if(btn.textContent==="Copying…")btn.textContent="Copy ↗"; }
   }
   $("play").addEventListener("click",()=>setPlaying(!playing));
-  $("restart").addEventListener("click",()=>{playhead=0;lastTime=null;render();});
   $("scrub").addEventListener("input",()=>{playing=false;playhead=Number($("scrub").value)/1000*timeline.duration;render();});
   $("display-name").addEventListener("input",()=>{
     const old=model.displayName.trim();model.displayName=$("display-name").value;

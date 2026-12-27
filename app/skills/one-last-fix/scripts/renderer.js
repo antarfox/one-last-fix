@@ -55,12 +55,12 @@
   function computeLayout(c,data,tl){
     const scale=data.width/960,H=data.height/scale,stacked=H>=800,story=H>=1450;
     const frameX=stacked?28:0,frameY=story?104:frameX,frameBottom=story?134:frameX,chromeH=stacked?64:39,footerH=stacked?48:21;
-    const x=stacked?72:42,top=frameY+(data.chrome?chromeH:0)+(stacked?34:25),footerY=H-frameBottom-footerH,bottom=footerY-(stacked?25:10);
+    const x=frameX+(stacked?36:24),top=frameY+(data.chrome?chromeH:0)+(stacked?34:25),footerY=H-frameBottom-footerH,bottom=footerY-(stacked?25:10);
     const fontSize=stacked?(story?43: H>1100?39:35):Math.min(23,Math.max(19,Math.floor(H/14)));
     const labelSize=stacked?22:Math.max(15,fontSize-2),lh=Math.round(fontSize*1.32),rowGap=stacked?30:13,labelGap=stacked?10:0;
     c.save();c.setTransform(1,0,0,1,0,0);c.font="500 "+fontSize+"px "+mono;
     const speakerW=stacked?0:Math.max(90,Math.min(180,Math.max(...tl.events.map(e=>c.measureText(e.speaker).width))+25));
-    const textX=x+speakerW,available=960-textX-x-12;
+    const textX=x+speakerW,available=960-textX-x;
     let y=top;
     const rowHeightFor=(count)=> (stacked?labelSize+labelGap:0)+lh*count+rowGap;
     const lines=tl.events.map(e=>{const wrapped=wrap(c,e.letters,available);const height=rowHeightFor(wrapped.length);const result={y,height,wrapped};y+=height;return result;});
@@ -81,10 +81,10 @@
     c.save();c.clip();
     if(data.chrome){
       c.fillStyle=bar;c.fillRect(frameX,frameY,frameW,chromeH);
-      const dotX=frameX+(stacked?30:17),dotSpace=stacked?27:18,dotRadius=stacked?6.6:4.5;
+      const dotRadius=stacked?6.6:4.5,dotSpace=stacked?27:18,dotX=x+dotRadius;
       [red,secondary,accent].forEach((color,i)=>{c.fillStyle=color;c.beginPath();c.arc(dotX+i*dotSpace,frameY+chromeH/2,dotRadius,0,Math.PI*2);c.fill();});
       c.fillStyle=muted;c.font="500 "+(stacked?19:12)+"px "+mono;c.textAlign="center";c.textBaseline="middle";c.fillText(ellipsis(c,cleanText(data.title),stacked?570:650),480,frameY+chromeH/2);
-      c.textAlign="right";c.fillStyle=accent;c.fillText("● LIVE",960-frameX-(stacked?26:24),frameY+chromeH/2);
+      c.textAlign="right";c.fillStyle=accent;c.fillText("● LIVE",960-x,frameY+chromeH/2);
       c.fillStyle=border;c.fillRect(frameX,frameY+chromeH-1,frameW,1);
     }
     c.textAlign="left";c.textBaseline="alphabetic";
