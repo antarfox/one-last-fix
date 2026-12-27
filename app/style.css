@@ -131,11 +131,11 @@ progress{width: 100%;height: 0.5rem;accent-color:var(--u-ink)}
 .theme-bento .studio>.stage { display: flex; flex-direction: column; gap: var(--b-gap); }
 .theme-bento .panel-heading:not(.u-bento-card) {padding:0 0 var(--b-card-content-gap);min-height:auto;}
 .theme-bento .panel-heading .u-index { color: var(--u-accent-ink); }
-.theme-bento .preview-panel .u-preview { border-radius: 0.9375rem; border: 0; background: var(--u-panel); }
-.theme-bento .canvas-wrap { padding: var(--u-sp-12); min-height: 13.75rem; border: 0; background: var(--u-panel); }
+.theme-bento .preview-panel .u-preview { border: 0; border-radius: 0; background: transparent; gap: var(--b-card-content-gap); overflow: visible; }
+.theme-bento .canvas-wrap { padding: 0; min-height: 0; border: 0; background: transparent; }
 .theme-bento .canvas-wrap canvas { border-radius: 0.625rem; }
-.theme-bento .timeline { padding: var(--u-sp-12); border: 0; }
-.theme-bento .timeline .icon-btn { background: var(--u-surface); border: 0; }
+.theme-bento .timeline { padding: 0; border: 0; }
+
 .theme-bento .stage-bottom { padding: var(--u-sp-16) 0 0; border: 0; }
 .theme-bento .export-row { padding: var(--u-sp-8) 0 var(--u-sp-10); }
 .theme-bento .editor { display: grid; gap: var(--b-gap); }
@@ -146,7 +146,7 @@ progress{width: 100%;height: 0.5rem;accent-color:var(--u-ink)}
 .theme-bento .profile-fields .u-control { min-height: var(--u-control-height); --u-control-pad-block: var(--u-sp-10); padding-inline: var(--u-sp-12); }
 .theme-bento .two-fields { gap: var(--u-sp-12); }
 .theme-bento .rows { display: grid; gap: var(--u-sp-6); background: transparent; border: 0; }
-.theme-bento .row { border: 0; border-radius: 0.75rem; padding: var(--u-sp-8); background: var(--u-panel); }
+.theme-bento .row { border: 0; padding: 0; background: transparent; }
 .theme-bento .themes { border: 0; gap: var(--u-sp-5); }
 .theme-bento .theme { border: 0; border-radius: 0.625rem; padding: var(--u-sp-6); background: var(--u-panel); }
 .theme-bento .theme-preview { border-radius: 0.375rem; }
@@ -170,8 +170,7 @@ progress{width: 100%;height: 0.5rem;accent-color:var(--u-ink)}
 .theme-bento .preview-panel { grid-row: 1; }
 .theme-bento .studio>.editor { grid-row: 2; }
 .theme-bento .export-panel { grid-row: 3; }
-.theme-bento .canvas-wrap { min-height: 10rem; }
-.theme-bento .timeline { padding: var(--u-sp-8); }
+
 }
 
 .theme-bento :is(.preview-panel,.export-panel,.control-module,.intro-name,.intro-spec,.editor>.panel-heading).u-bento-card {padding:var(--b-card-inset);margin:0;}
