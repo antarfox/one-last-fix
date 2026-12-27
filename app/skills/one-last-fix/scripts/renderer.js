@@ -71,6 +71,10 @@
     c.restore();
     return {scale,H,stacked,story,frameX,frameY,frameBottom,chromeH,footerH,x,top,bottom,footerY,fontSize,labelSize,lh,rowGap,labelGap,speakerW,textX,available,lines,rowHeightFor,offset};
   }
+  function drawCursor(c,x,y,height,scale,color){
+    // The cursor is exactly three output pixels in every export format.
+    c.fillStyle=color;c.fillRect(Math.round(x*scale)/scale,y,3/scale,height);
+  }
   function draw(c,data,tl,lo,time){
     const theme=themes[data.theme]||themes.ember,[outer,bg,bar,fg,accent,muted,border,secondary,red]=theme.colors;
     const {scale,H,stacked,frameX,frameY,frameBottom,chromeH,footerH,x,top,bottom,footerY,fontSize,labelSize,lh,labelGap,speakerW,textX,available,lines,rowHeightFor,offset}=lo;
@@ -110,11 +114,11 @@
       const visible=wrap(c,e.letters.slice(0,count),available);
       c.fillStyle=fg;visible.forEach((s,j)=>c.fillText(s,textX,baseline+j*lh));
       if(i===active&&Math.floor(time*2)%2===0){
-        const last=visible[visible.length-1],cursorX=Math.min(textX+available-3,textX+c.measureText(last).width+3);
-        c.fillStyle=speakerColor;c.fillRect(cursorX,baseline+(visible.length-1)*lh-fontSize+3,Math.max(7,fontSize*.48),fontSize);
+        const last=visible[visible.length-1],cursorX=Math.min(textX+available-3/scale,textX+c.measureText(last).width+3);
+        drawCursor(c,cursorX,baseline+(visible.length-1)*lh-fontSize+3,fontSize,scale,speakerColor);
       }
     }
-    if(active<0){const y=top+offset;c.fillStyle=accent;c.font="600 "+fontSize+"px "+mono;c.fillText("›",x,y+fontSize);if(Math.floor(time*4)%2===0)c.fillRect(x+fontSize,y+3,Math.max(10,fontSize*.48),fontSize);}
+    if(active<0){const y=top+offset;c.fillStyle=accent;c.font="600 "+fontSize+"px "+mono;c.fillText("›",x,y+fontSize);if(Math.floor(time*4)%2===0)drawCursor(c,x+fontSize,y+3,fontSize,scale,accent);}
     c.restore();
     c.fillStyle=border;c.fillRect(frameX,footerY,frameW,1);
     c.fillStyle=muted;c.font="500 "+(stacked?16:11)+"px "+mono;c.textBaseline="middle";
