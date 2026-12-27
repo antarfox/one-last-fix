@@ -45,6 +45,7 @@ test("terminal chrome and speaker labels share symmetrical horizontal insets",()
   const timeline=renderer.getTimeline(spec),layout=renderer.computeLayout(ctx,spec,timeline);
   renderer.draw(ctx,spec,timeline,layout,timeline.duration-.01);
   assert.equal(layout.x-layout.frameX,layout.stacked?36:24);
+  assert.equal(layout.footerH,layout.stacked?48:32);
   assert.ok(Math.abs(dots[0].x-dots[0].r-layout.x)<1e-9);
   assert.equal(texts.find(t=>t.s==="dev:").x,layout.x);
   assert.equal(texts.find(t=>t.s.includes("TERMINAL DIALOGUE")).x,layout.x);

@@ -54,7 +54,7 @@
   }
   function computeLayout(c,data,tl){
     const scale=data.width/960,H=data.height/scale,stacked=H>=800,story=H>=1450;
-    const frameX=stacked?28:0,frameY=story?104:frameX,frameBottom=story?134:frameX,chromeH=stacked?64:39,footerH=stacked?48:21;
+    const frameX=stacked?28:0,frameY=story?104:frameX,frameBottom=story?134:frameX,chromeH=stacked?64:39,footerH=stacked?48:32;
     const x=frameX+(stacked?36:24),top=frameY+(data.chrome?chromeH:0)+(stacked?34:25),footerY=H-frameBottom-footerH,bottom=footerY-(stacked?25:10);
     const fontSize=stacked?(story?43: H>1100?39:35):Math.min(23,Math.max(19,Math.floor(H/14)));
     const labelSize=stacked?22:Math.max(15,fontSize-2),lh=Math.round(fontSize*1.32),rowGap=stacked?30:13,labelGap=stacked?10:0;
