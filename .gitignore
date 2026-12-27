@@ -29,4 +29,4 @@ reports/
 targets/
 
 # Intentional synthetic README output only.
-!docs/preview.gif
+!site/media/preview.gif

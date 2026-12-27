@@ -10,7 +10,7 @@
   };
   const {themes,setFont,getTimeline,computeLayout,draw,framePlan}=OneLastFixRenderer;
   const copyPreset=(name)=>presets[name].map(([speaker,text])=>({speaker,text}));
-  const model={displayName:"",githubName:"",title:"~/workspace — terminal",rows:copyPreset("fix"),theme:"ember",width:960,height:340,speed:24,hold:2.5,chrome:true};
+  const model={displayName:"",githubName:"",title:"terminal",rows:copyPreset("fix"),theme:"ember",width:960,height:340,speed:24,hold:2.5,chrome:true};
   let timeline,layout,playhead=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,lastTime=null,exporting=false,abortExport=false;
   setFont(getComputedStyle(document.documentElement).getPropertyValue("--u-font").trim());
   function updateTime(){
@@ -44,8 +44,8 @@
       const wrapper=document.createElement("div");wrapper.className="row";
       const num=document.createElement("span");num.className="row-num";num.textContent=String(i+1).padStart(2,"0");
       const fields=document.createElement("div");fields.className="row-fields";
-      const speaker=document.createElement("input");speaker.type="text";speaker.className="speaker u-control u-control--embedded";speaker.maxLength=18;speaker.spellcheck=false;speaker.value=row.speaker;speaker.placeholder="Speaker";speaker.setAttribute("aria-label","Speaker "+(i+1));
-      const message=document.createElement("textarea");message.className="u-control u-control--embedded";message.value=row.text;message.maxLength=160;message.rows=2;message.placeholder="Type a line…";message.spellcheck=false;message.setAttribute("aria-label","Dialogue line "+(i+1));
+      const speaker=document.createElement("input");speaker.type="text";speaker.className="speaker u-control";speaker.maxLength=18;speaker.spellcheck=false;speaker.value=row.speaker;speaker.placeholder="Speaker";speaker.setAttribute("aria-label","Speaker "+(i+1));
+      const message=document.createElement("textarea");message.className="u-control";message.value=row.text;message.maxLength=160;message.rows=2;message.placeholder="Type a line…";message.spellcheck=false;message.setAttribute("aria-label","Dialogue line "+(i+1));
       speaker.addEventListener("input",()=>{row.speaker=speaker.value;refresh();});message.addEventListener("input",()=>{row.text=message.value;refresh();});
       fields.append(speaker,message);
       const actions=document.createElement("div");actions.className="row-controls";
@@ -181,7 +181,7 @@
   $("add").addEventListener("click",()=>{if(model.rows.length>=8)return;model.rows.push({speaker:"dev",text:""});editRows();refresh();const input=$("rows").querySelector(".row:last-child textarea");input.focus();});
   $("reset").addEventListener("click",()=>{
     if(exporting)return;
-    Object.assign(model,{displayName:"",githubName:"",title:"~/workspace — terminal",width:960,height:340,speed:24,hold:2.5,chrome:true});
+    Object.assign(model,{displayName:"",githubName:"",title:"terminal",width:960,height:340,speed:24,hold:2.5,chrome:true});
     $("display-name").value="";$("github-name").value="";$("github-name").dispatchEvent(new Event("input"));$("title").value=model.title;$("size").value="960x340";$("speed").value="24";$("hold").value="2.5";$("chrome").checked=true;
     selectPreset("fix");selectTheme("ember");playhead=0;refresh();setStatus("");
   });

@@ -2,7 +2,7 @@
 
 **An agent skill for turning a short terminal dialogue into a shareable animated GIF.** Use it in Claude Code, Codex or Gemini CLI with a local renderer. No accounts, API keys, analytics, network resources or model-service integrations.
 
-![Actual One Last Fix animated terminal dialogue GIF](docs/preview.gif)
+![Actual One Last Fix animated terminal dialogue GIF](site/media/preview.gif)
 
 *Generated locally with the included skill renderer from the [four-line sample](docs/preview.json).*
 
