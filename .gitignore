@@ -1,0 +1,29 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+*.gif
+*.log
+
+# Local generated animation/video and dialogue inputs
+*.mp4
+*.webm
+terminal-preview.png
+dialogue*.json
+
+# Packaged local release candidates
+exports/
+
+# Exclude local credentials, agent state and private test material.
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.claude/
+.codex/
+.agents/
+.cache/
+private/
+reports/
+targets/

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="theme-bento">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A local-only animated terminal dialogue editor for GitHub profile READMEs.">
+<title>One Last Fix — Terminal dialogue</title>
+<link rel="stylesheet" href="vendor/tokens.css">
+<link rel="stylesheet" href="vendor/components.css">
+<link rel="stylesheet" href="style.css">
+<script src="skills/one-last-fix/scripts/gif.js" defer></script>
+<script src="skills/one-last-fix/scripts/renderer.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body class="u-app">
+<div class="u-shell">
+<header class="u-header">
+<div class="u-brand" aria-label="One Last Fix"><span class="u-brand-mark" aria-hidden="true">&gt;_</span> One Last Fix</div>
+<span class="u-status u-status--ready">Local only</span>
+</header>
+<main>
+<section class="intro u-grid u-workspace-grid" aria-labelledby="page-heading">
+<div class="u-col-8 intro-name u-bento-card">
+<span class="u-meta">Animation / 02</span>
+<h1 id="page-heading" class="u-heading">Terminal dialogue</h1>
+<p class="u-help">Compose a dialogue for your README or social post. Preview the timing and export locally.</p>
+<div class="review-note"><span class="u-status u-status--ready">Reviewed with Skill Scan</span><a href="SECURITY.md">Privacy / review scope ↗</a></div>
+</div>
+<div class="u-col-4 intro-spec u-bento-card">
+<table class="u-spec" aria-label="Tool specifications"><tbody>
+<tr><th scope="row">Input</th><td>Text</td></tr>
+<tr><th scope="row">Output</th><td>GIF / Video</td></tr>
+<tr><th scope="row">Processing</th><td>On device</td></tr>
+</tbody></table>
+</div>
+</section>
+<div class="studio u-grid u-grid--ruled u-workspace-grid">
+<section class="stage u-col-8" aria-labelledby="preview-heading">
+<div class="preview-panel u-bento-card">
+<div class="panel-heading u-section-header"><div><span class="u-index">01</span><h2 id="preview-heading" class="u-subheading">Preview</h2></div><span class="u-meta" id="size-label">README · 960 × 340</span></div>
+<div class="u-preview">
+<div class="canvas-wrap u-preview__surface"><canvas id="preview" width="960" height="340" aria-label="Live preview of animated terminal dialogue"></canvas></div>
+<div class="timeline u-preview__foot"><button type="button" class="u-button u-button--small icon-btn" id="play" aria-label="Pause preview" title="Play / pause">Ⅱ</button><input class="u-range" type="range" id="scrub" min="0" max="1000" value="0" aria-label="Animation position"><span id="time-label">0.0 / 0.0s</span><button type="button" id="restart" class="u-button u-button--small icon-btn" aria-label="Restart animation" title="Restart">↺</button></div>
+</div>
+<div class="stage-bottom"><span class="u-status u-status--ready">Live canvas / local render</span><span class="u-meta">ESC: pause</span></div>
+</div>
+<section class="export-panel u-bento-card" aria-labelledby="export-heading">
+<div class="panel-heading u-section-header"><div><span class="u-index">03</span><h2 id="export-heading" class="u-subheading">Export</h2></div><span class="u-meta">File output</span></div>
+<div class="export-row">
+<div><span class="u-label">Animation file</span><p id="destination" class="u-help">Put <code>terminal.gif</code> in your profile repository.</p></div>
+<div class="export-buttons"><button type="button" id="video-export" class="u-button">↓ Export video</button><button type="button" id="export" class="u-button u-button--primary">↓ Export GIF</button></div>
+</div>
+<p class="format-hint u-help" id="format-hint">GIF is the default for GitHub README images. Video export depends on your browser.</p>
+<div class="progress-wrap" hidden><progress id="progress" value="0" max="100"></progress><span id="progress-label" aria-live="polite"></span></div>
+<div class="markdown-box">
+<div><label class="u-label" for="markdown">README Markdown</label><button type="button" id="copy" class="u-button u-button--small u-button--quiet">Copy ↗</button></div>
+<textarea id="markdown" class="u-control" rows="2" readonly spellcheck="false">![Animated terminal dialogue](./terminal.gif)</textarea>
+</div>
+<p id="export-status" class="feedback u-help" role="status"></p>
+</section>
+</section>
+<aside class="editor u-col-4" aria-labelledby="editor-heading">
+<div class="panel-heading u-section-header u-bento-card"><div><span class="u-index">02</span><h2 id="editor-heading" class="u-subheading">Configure</h2></div><button type="button" id="reset" class="u-button u-button--small u-button--quiet">Reset ↻</button></div>
+<div class="editor-content">
+<section class="control-module profile-fields u-bento-card" aria-labelledby="identity-heading">
+<div class="module-heading"><h3 id="identity-heading" class="u-label">A / Identity</h3><span class="u-meta">Optional</span></div>
+<div class="two-fields"><div class="u-field"><label class="u-label" for="display-name">Your name</label><input class="u-control" id="display-name" type="text" maxlength="18" placeholder="Name" autocomplete="off"></div><div class="u-field"><label class="u-label" for="github-name">GitHub username</label><input class="u-control" id="github-name" type="text" maxlength="39" placeholder="username" spellcheck="false" autocomplete="off"></div></div>
+<p class="u-help profile-note">Labels the first speaker and README destination. Nothing is sent.</p>
+<div class="u-field"><label class="u-label" for="title">Window title</label><input class="u-control" id="title" type="text" maxlength="70" value="~/workspace — terminal" spellcheck="false"></div>
+</section>
+<section class="control-module u-bento-card" aria-labelledby="dialogue-heading">
+<div class="module-heading"><h3 id="dialogue-heading" class="u-label">B / Dialogue</h3><span class="u-meta" id="count">4/8</span></div>
+<div class="preset-row u-segmented" role="group" aria-label="Dialogue presets"><button class="chip active" type="button" data-preset="fix" aria-pressed="true">Quick check</button><button class="chip" type="button" data-preset="build" aria-pressed="false">Build log</button><button class="chip" type="button" data-preset="hello" aria-pressed="false">Hello world</button></div>
+<div class="rows" id="rows"></div>
+<button type="button" id="add" class="u-button u-button--block add-btn">＋ Add a line</button>
+</section>
+<section class="control-module u-bento-card" aria-labelledby="output-heading">
+<div class="module-heading"><h3 id="output-heading" class="u-label">C / Output</h3><span class="u-meta">Render settings</span></div>
+<div class="u-field"><span class="u-label">Theme</span><div class="themes" id="themes" role="group" aria-label="Terminal themes">
+<button class="theme selected" data-theme="ember" type="button" title="Ember" aria-pressed="true"><span class="theme-preview ember"><i></i><b></b></span><span>Ember</span></button>
+<button class="theme" data-theme="mint" type="button" title="Mint" aria-pressed="false"><span class="theme-preview mint"><i></i><b></b></span><span>Mint</span></button>
+<button class="theme" data-theme="violet" type="button" title="Violet" aria-pressed="false"><span class="theme-preview violet"><i></i><b></b></span><span>Violet</span></button>
+<button class="theme" data-theme="paper" type="button" title="Paper" aria-pressed="false"><span class="theme-preview paper"><i></i><b></b></span><span>Paper</span></button>
+</div></div>
+<div class="two-fields"><div class="u-field"><label class="u-label" for="size">Format / size</label><span class="u-select"><select class="u-control" id="size"><option value="960x340">README · 960×340</option><option value="800x400">Wide · 800×400</option><option value="1080x1080">Square · 1:1</option><option value="1080x1350">Post · 4:5</option><option value="1080x1920">Story · 9:16</option></select></span></div><div class="u-field"><label class="u-label" for="hold">Loop pause</label><span class="u-select"><select class="u-control" id="hold"><option value="0.8">0.8 s</option><option value="1.6">1.6 s</option><option value="2.5" selected>2.5 s</option><option value="4">4 s</option></select></span></div></div>
+
+<div class="u-field speed-field"><div><label class="u-label" for="speed">Typing speed</label><output id="speed-value" class="u-meta" for="speed">24 chars/s</output></div><input class="u-range" type="range" id="speed" min="12" max="90" value="24" step="2" aria-describedby="speed-value"></div>
+<label class="u-check check-row"><input type="checkbox" id="chrome" checked> Window chrome <span aria-hidden="true">● ● ●</span></label>
+</section>
+</div>
+</aside>
+</div>
+</main>
+<footer class="u-footer"><span>One Last Fix / Terminal animation utility</span><span>No accounts. No tracking. No external services.</span><span>Original by <a href="https://andreyantar.com/" rel="noreferrer">antarfox</a></span></footer>
+</div>
+</body>
+</html>
