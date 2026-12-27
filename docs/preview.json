@@ -1,0 +1,26 @@
+{
+  "title": "terminal",
+  "theme": "ember",
+  "format": "readme",
+  "speed": 24,
+  "hold": 2.5,
+  "chrome": true,
+  "rows": [
+    {
+      "speaker": "dev",
+      "text": "Ready to run the tests?"
+    },
+    {
+      "speaker": "terminal",
+      "text": "All checks passed."
+    },
+    {
+      "speaker": "dev",
+      "text": "Let’s ship."
+    },
+    {
+      "speaker": "terminal",
+      "text": "Deployment complete."
+    }
+  ]
+}

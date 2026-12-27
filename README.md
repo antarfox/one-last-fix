@@ -2,6 +2,12 @@
 
 **An agent skill for turning a short terminal dialogue into a shareable animated GIF.** Use it in Claude Code, Codex or Gemini CLI with a local renderer. No accounts, API keys, analytics, network resources or model-service integrations.
 
+![Actual One Last Fix animated terminal dialogue GIF](docs/preview.gif)
+
+*Generated locally with the included skill renderer from the [four-line sample](docs/preview.json).*
+
+[Project page](https://antarfox.github.io/one-last-fix/) · [Open the browser editor](https://antarfox.github.io/one-last-fix/app/?theme=bento)
+
 ## 1. Use the skill
 
 Review [skills/one-last-fix/SKILL.md](skills/one-last-fix/SKILL.md), then copy the entire `skills/one-last-fix` directory, including its scripts, reference and example, to **one** skill discovery location. Keep the folder named `one-last-fix`. Do not overwrite an existing skill with the same name without reviewing it first.

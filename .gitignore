@@ -27,3 +27,6 @@ exports/
 private/
 reports/
 targets/
+
+# Intentional synthetic README output only.
+!docs/preview.gif
