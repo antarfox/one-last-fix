@@ -35,3 +35,21 @@ test("standalone skill render is deterministic in this browser environment",{ski
  assert.equal(first.width,960);assert.equal(first.height,340);assert.ok(first.frames>1);assert.equal(first.sha256,second.sha256);
  assert.deepEqual(fs.readFileSync(out1),fs.readFileSync(out2));assert.equal(fs.readFileSync(preview).readUInt32BE(16),960);
 }));
+test("terminal chrome and speaker labels share symmetrical horizontal insets",()=>{
+ require(path.join(skill,"scripts","renderer.js"));
+ const renderer=globalThis.OneLastFixRenderer;
+ for(const [width,height] of [[960,340],[800,400],[1080,1080],[1080,1350],[1080,1920]]){
+  const spec={width,height,theme:"ember",title:"terminal",chrome:true,speed:24,hold:2.5,rows:[{speaker:"dev",text:"Ready?"},{speaker:"terminal",text:"Done."}]};
+  const texts=[],dots=[],noop=()=>{};
+  const ctx={save:noop,restore:noop,setTransform:noop,beginPath:noop,roundRect:noop,clip:noop,rect:noop,fillRect:noop,fill:noop,measureText:s=>({width:s.length*10}),fillText:(s,x,y)=>texts.push({s,x,y}),arc:(x,y,r)=>dots.push({x,y,r})};
+  const timeline=renderer.getTimeline(spec),layout=renderer.computeLayout(ctx,spec,timeline);
+  renderer.draw(ctx,spec,timeline,layout,timeline.duration-.01);
+  assert.equal(layout.x-layout.frameX,layout.stacked?36:24);
+  assert.ok(Math.abs(dots[0].x-dots[0].r-layout.x)<1e-9);
+  assert.equal(texts.find(t=>t.s==="dev:").x,layout.x);
+  assert.equal(texts.find(t=>t.s.includes("TERMINAL DIALOGUE")).x,layout.x);
+  assert.equal(texts.find(t=>t.s==="● LIVE").x,960-layout.x);
+  assert.equal(texts.find(t=>t.s==="02 / 02").x,960-layout.x);
+  assert.equal(layout.textX+layout.available,960-layout.x);
+ }
+});
