@@ -54,3 +54,25 @@ test("terminal chrome and speaker labels share symmetrical horizontal insets",()
   assert.equal(layout.textX+layout.available,960-layout.x);
  }
 });
+test("cursor is exactly three output pixels and preserves speaker/theme accents",()=>{
+ require(path.join(skill,"scripts","renderer.js"));
+ const renderer=globalThis.OneLastFixRenderer;
+ const noop=()=>{};
+ for(const theme of Object.keys(renderer.themes)){
+  const colors=renderer.themes[theme].colors;
+  assert.equal(colors.length,9);
+  for(const [width,height] of [[960,340],[800,400],[1080,1080],[1080,1350],[1080,1920]]){
+   const spec={width,height,theme,title:"terminal",chrome:true,speed:24,hold:2.5,rows:[{speaker:"dev",text:"Ready?"},{speaker:"terminal",text:"Done."}]};
+   const rects=[];
+   const ctx={save:noop,restore:noop,setTransform:noop,beginPath:noop,roundRect:noop,clip:noop,rect:noop,fill:noop,arc:noop,fillText:noop,measureText:s=>({width:s.length*10}),fillRect(x,y,w,h){if([colors[4],colors[7]].includes(this.fillStyle))rects.push({x,w,color:this.fillStyle});}};
+   const timeline=renderer.getTimeline(spec),layout=renderer.computeLayout(ctx,spec,timeline);
+   for(const time of [0,.3,1.2]){
+    rects.length=0;renderer.draw(ctx,spec,timeline,layout,time);
+    assert.equal(rects.length,1);
+    assert.equal(rects[0].color,time===1.2?colors[7]:colors[4]);
+    assert.ok(Math.abs(rects[0].w*layout.scale-3)<1e-9);
+    assert.ok(Math.abs(rects[0].x*layout.scale-Math.round(rects[0].x*layout.scale))<1e-9);
+   }
+  }
+ }
+});
